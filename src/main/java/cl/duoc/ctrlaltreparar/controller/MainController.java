@@ -13,8 +13,10 @@ import javafx.collections.ObservableList;
 import javafx.collections.transformation.FilteredList;
 import javafx.collections.transformation.SortedList;
 import java.io.IOException;
+import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.layout.GridPane;
+import javafx.stage.Stage;
 import java.text.NumberFormat;
 import java.util.ArrayList;
 import java.util.List;
@@ -237,6 +239,21 @@ public class MainController {
             cbProveedor.setValue(proveedor);
             mostrarMensaje("Proveedor " + proveedor.getEmpresa() + " registrado.", false);
         });
+    }
+
+    @FXML
+    private void onVerProveedores() {
+        FXMLLoader loader = new FXMLLoader(App.class.getResource("view/proveedores-view.fxml"));
+        loader.setControllerFactory(tipo -> new ProveedoresController(inventario));
+        try {
+            Stage ventana = new Stage();
+            ventana.initOwner(tabla.getScene().getWindow());
+            ventana.setTitle("CtrlAlt Reparar — Proveedores");
+            ventana.setScene(new Scene(loader.load()));
+            ventana.show();
+        } catch (IOException e) {
+            mostrarMensaje("No se pudo abrir la ventana de proveedores. " + e.getMessage(), true);
+        }
     }
 
     private void cargarTabla() throws PersistenciaException {

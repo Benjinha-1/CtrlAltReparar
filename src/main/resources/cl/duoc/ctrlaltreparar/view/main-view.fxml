@@ -38,7 +38,10 @@
                     <Label text="Datos del proveedor" GridPane.rowIndex="6"/>
                     <Label fx:id="lblDatosProveedor" maxWidth="Infinity" wrapText="true" text="—" GridPane.rowIndex="6" GridPane.columnIndex="1"/>
                 </GridPane>
-                <Button text="Nuevo proveedor" onAction="#onNuevoProveedor"/>
+                <HBox spacing="8">
+                    <Button text="Nuevo proveedor" onAction="#onNuevoProveedor"/>
+                    <Button text="Ver proveedores" onAction="#onVerProveedores"/>
+                </HBox>
                 <Separator/>
                 <GridPane fx:id="datosEspecificos" hgap="10" vgap="8">
                     <columnConstraints>
