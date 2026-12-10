@@ -1,0 +1,36 @@
+CTRLALT REPARAR — EVALUACIÓN FINAL TRANSVERSAL DSY1102
+Eduardo Veliz y Benjamín Arias
+
+El taller realiza diagnóstico, limpieza, formateo y actualización de equipos.
+La aplicación administra los repuestos físicos, sus proveedores, sus estados
+y el precio final con instalación.
+
+INICIO EN INTELLIJ
+1. Extrae el ZIP y abre la carpeta que contiene pom.xml mediante File > Open.
+2. Selecciona un JDK 21 o superior para el proyecto y Maven. Importa el POM.
+3. Inicia MySQL y ejecuta scripts/ctrlaltreparar_mysql.sql. Se crea la base
+   ctrlaltreparar_eft_v2 y se precargan 6 proveedores ficticios para elegirlos en
+   el combo Proveedor (el botón Nuevo proveedor sigue disponible). Si ya ejecutaste la versión anterior del proyecto, su
+   base ctrlaltreparar y la ctrlaltreparar_eft de la versión con nombre y descripción son independientes y no se importa automáticamente.
+4. Revisa conexion/ConexionBD.java. Las constantes URL, USUARIO y CLAVE
+   corresponden a localhost:3306/ctrlaltreparar_eft_v2, root y clave vacía.
+5. Ejecuta clean javafx:run en una configuración Maven de IntelliJ.
+   Con Maven disponible en terminal, el comando es mvn clean javafx:run.
+
+CASO DE PRUEBA PARA LA DEFENSA
+1. Pulsa Nuevo proveedor. Usa 12345678-9, Repuestos del Sur, 912345678 y
+   contacto@example.com. Prueba primero un teléfono corto para ver la validación.
+2. Registra RM-0001, Kingston, 22000 CLP, garantía de
+   12 meses, 8 GB, DDR4, 3200 MHz y SO-DIMM. Debe aparecer En bodega, con
+   precio final 29000 CLP y tiempo 10 min. Intenta repetir el código.
+3. Busca "notebook". Borra la búsqueda, edita el precio y comprueba que el
+   código y el tipo no se pueden editar. Avanza hasta Entregado.
+4. Cierra y vuelve a abrir la aplicación. El producto debe conservar sus datos.
+   Elimina la unidad y vuelve a recargar para comprobar la eliminación.
+5. Prueba el sexto registro con un mismo proveedor y el quinto registro activo
+   de Fuente de poder distribuido entre dos proveedores. Ambos deben rechazarse.
+   Entrega una fuente y verifica que se libera el cupo por tipo, mientras la
+   unidad entregada sigue contando para el máximo de cinco del proveedor.
+
+
+
