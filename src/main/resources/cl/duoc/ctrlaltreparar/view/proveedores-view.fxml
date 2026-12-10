@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="cl.duoc.ctrlaltreparar.controller.ProveedoresController"
+      spacing="10" prefWidth="760" prefHeight="440" style="-fx-font-size: 13px;">
+    <padding>
+        <Insets top="16" right="16" bottom="16" left="16"/>
+    </padding>
+
+    <Label text="Proveedores" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+    <TextField fx:id="txtBuscar" promptText="Buscar por RUT, empresa, teléfono o correo"/>
+    <TableView fx:id="tabla" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colRut" text="RUT" prefWidth="105"/>
+            <TableColumn fx:id="colEmpresa" text="Empresa" prefWidth="190"/>
+            <TableColumn fx:id="colTelefono" text="Teléfono" prefWidth="100"/>
+            <TableColumn fx:id="colCorreo" text="Correo" prefWidth="240"/>
+            <TableColumn fx:id="colUnidades" text="Unidades" prefWidth="80"/>
+        </columns>
+        <placeholder><Label text="No hay proveedores para mostrar."/></placeholder>
+    </TableView>
+    <HBox spacing="8">
+        <Button text="Recargar" onAction="#onRecargar"/>
+        <Button text="Cerrar" onAction="#onCerrar"/>
+    </HBox>
+    <Label fx:id="lblMensaje" maxWidth="Infinity" wrapText="true"/>
+</VBox>
