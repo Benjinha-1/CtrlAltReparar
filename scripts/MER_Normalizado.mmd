@@ -1,0 +1,56 @@
+erDiagram
+    PROVEEDOR ||--o{ PRODUCTO : suministra
+    PRODUCTO ||--o| PASTA_TERMICA : especializa
+    PRODUCTO ||--o| MEMORIA_RAM : especializa
+    PRODUCTO ||--o| DISCO_SSD : especializa
+    PRODUCTO ||--o| FUENTE_PODER : especializa
+    PRODUCTO ||--o| VENTILADOR : especializa
+    PROVEEDOR {
+        varchar rut PK
+        varchar empresa
+        char telefono
+        varchar correo
+    }
+    PRODUCTO {
+        char codigo PK
+        enum tipo
+        varchar marca
+        int precio
+        int garantia_meses
+        varchar rut FK
+        enum estado
+    }
+    PASTA_TERMICA {
+        char codigo PK,FK
+        int gramos
+        double conductividad
+        varchar tipo_pasta
+    }
+    MEMORIA_RAM {
+        char codigo PK,FK
+        int capacidad_ram_gb
+        varchar tecnologia
+        int velocidad_mhz
+        varchar formato
+    }
+    DISCO_SSD {
+        char codigo PK,FK
+        int capacidad_ssd_gb
+        varchar interfaz
+        int lectura_mbs
+    }
+    FUENTE_PODER {
+        char codigo PK,FK
+        int potencia_w
+        varchar certificacion
+        boolean modular
+    }
+    VENTILADOR {
+        char codigo PK,FK
+        int tamano_mm
+        int rpm
+        boolean rgb
+    }
+    CONTROL_INVENTARIO {
+        int id PK
+    }
