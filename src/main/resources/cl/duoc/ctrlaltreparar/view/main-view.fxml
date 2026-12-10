@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="cl.duoc.ctrlaltreparar.controller.MainController"
+      spacing="12" prefWidth="1210" prefHeight="655" style="-fx-font-size: 13px;">
+    <padding>
+        <Insets top="16" right="16" bottom="16" left="16"/>
+    </padding>
+
+    <Label text="CtrlAlt Reparar" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+
+    <HBox spacing="16" VBox.vgrow="ALWAYS">
+        <ScrollPane fitToWidth="true" hbarPolicy="NEVER" prefWidth="344" minWidth="344">
+            <VBox spacing="10">
+                <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+                <Label text="Datos del producto" style="-fx-font-weight: bold;"/>
+                <GridPane hgap="10" vgap="8">
+                    <columnConstraints>
+                        <ColumnConstraints minWidth="124"/>
+                        <ColumnConstraints hgrow="ALWAYS"/>
+                    </columnConstraints>
+                    <Label text="Tipo" GridPane.rowIndex="0"/>
+                    <ComboBox fx:id="cbTipo" maxWidth="Infinity" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                    <Label text="Código" GridPane.rowIndex="1"/>
+                    <TextField fx:id="txtCodigo" maxWidth="Infinity" promptText="AA-0000" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                    <Label text="Marca" GridPane.rowIndex="2"/>
+                    <ComboBox fx:id="cbMarca" maxWidth="Infinity" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                    <Label text="Precio base (CLP)" GridPane.rowIndex="3"/>
+                    <TextField fx:id="txtPrecio" maxWidth="Infinity" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                    <Label text="Garantía (meses)" GridPane.rowIndex="4"/>
+                    <ComboBox fx:id="cbGarantia" maxWidth="Infinity" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+                    <Label text="Proveedor" GridPane.rowIndex="5"/>
+                    <ComboBox fx:id="cbProveedor" maxWidth="Infinity" promptText="Seleccione un proveedor" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+                    <Label text="Datos del proveedor" GridPane.rowIndex="6"/>
+                    <Label fx:id="lblDatosProveedor" maxWidth="Infinity" wrapText="true" text="—" GridPane.rowIndex="6" GridPane.columnIndex="1"/>
+                </GridPane>
+                <Button text="Nuevo proveedor" onAction="#onNuevoProveedor"/>
+                <Separator/>
+                <GridPane fx:id="datosEspecificos" hgap="10" vgap="8">
+                    <columnConstraints>
+                        <ColumnConstraints minWidth="124"/>
+                        <ColumnConstraints hgrow="ALWAYS"/>
+                    </columnConstraints>
+                </GridPane>
+                <HBox spacing="8">
+                    <Button fx:id="btnRegistrar" text="Registrar" onAction="#onRegistrar"/>
+                    <Button fx:id="btnCancelar" text="Cancelar edición" onAction="#onCancelar"/>
+                </HBox>
+            </VBox>
+        </ScrollPane>
+
+        <VBox spacing="8" HBox.hgrow="ALWAYS">
+            <TextField fx:id="txtBuscar" promptText="Buscar por código, tipo, marca, proveedor o estado"/>
+            <TableView fx:id="tabla" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colCodigo" text="Código" prefWidth="77"/>
+                    <TableColumn fx:id="colTipo" text="Tipo" prefWidth="112"/>
+                    <TableColumn fx:id="colMarca" text="Marca" prefWidth="135"/>
+                    <TableColumn fx:id="colProveedor" text="Proveedor" prefWidth="115"/>
+                    <TableColumn fx:id="colEstado" text="Estado" prefWidth="106"/>
+                    <TableColumn fx:id="colPrecio" text="Precio base" prefWidth="83" sortable="false"/>
+                    <TableColumn fx:id="colFinal" text="Precio instalado" prefWidth="110" sortable="false"/>
+                    <TableColumn fx:id="colTiempo" text="Tiempo" prefWidth="68" sortable="false"/>
+                </columns>
+                <placeholder><Label text="No hay productos para mostrar."/></placeholder>
+            </TableView>
+            <HBox spacing="8">
+                <Button text="Editar" onAction="#onEditar"/>
+                <Button fx:id="btnAvanzar" text="Avanzar estado" onAction="#onAvanzar"/>
+                <Button text="Eliminar" onAction="#onEliminar"/>
+                <Button text="Recargar" onAction="#onRecargar"/>
+            </HBox>
+        </VBox>
+    </HBox>
+
+    <Label fx:id="lblMensaje" maxWidth="Infinity" minHeight="34" wrapText="true"/>
+</VBox>
